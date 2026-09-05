@@ -16,10 +16,14 @@ function App() {
   const [currentLocationId, setCurrentLocationId] = useState(null);
   const [locationSource, setLocationSource] = useState(null);
   const [geoState, setGeoState] = useState('idle');
-  const aiAvailable = false;
+  const [aiStatus, setAiStatus] = useState('local');
+
+  const aiAvailable = aiStatus === 'on-device';
 
   const t = (key) => translate(language, key);
   const currentLocation = currentLocationId ? getKnowledgeById(currentLocationId) : null;
+
+  const aiLabel = aiStatus === 'on-device' ? t('onDeviceAI') : aiStatus === 'preparing' ? t('preparingOnDeviceAI') : t('localMode');
 
   const goToAsk = (question) => {
     setPrefillQuestion(question);
@@ -64,8 +68,8 @@ function App() {
         <div className="app-header-inner">
           <span className="app-header-title">{t('appName')}</span>
           <div className="app-header-controls">
-            <LanguageSwitcher language={language} onChange={setLanguage} />
-            <OfflineIndicator />
+            <LanguageSwitcher language={language} onChange={setLanguage} t={t} />
+            <OfflineIndicator t={t} />
           </div>
         </div>
       </header>
@@ -82,6 +86,7 @@ function App() {
             onSelectDemo={selectDemoLocation}
             onUseLocation={useMyLocation}
             aiAvailable={aiAvailable}
+            aiLabel={aiLabel}
             t={t}
           />
         )}
@@ -90,6 +95,7 @@ function App() {
             onAskAbout={goToAsk}
             currentLocationId={currentLocationId}
             locationSource={locationSource}
+            t={t}
           />
         )}
         {page === 'ask' && (
@@ -98,6 +104,8 @@ function App() {
             onPrefillConsumed={() => setPrefillQuestion('')}
             currentLocation={currentLocation}
             locationSource={locationSource}
+            outsideRoute={geoState === 'outside-route'}
+            onAiStatusChange={setAiStatus}
             t={t}
           />
         )}

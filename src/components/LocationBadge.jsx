@@ -1,11 +1,11 @@
 import { MapPin, Navigation2 } from 'lucide-react';
 
-function LocationBadge({ location, source, outsideRoute = false }) {
+function LocationBadge({ location, source, outsideRoute = false, t }) {
   if (outsideRoute) {
     return (
       <div className="location-badge">
         <MapPin size={14} aria-hidden="true" />
-        <span>Outside the DHR route</span>
+        <span>{t ? t('notOnRoute') : 'Outside the DHR route'}</span>
       </div>
     );
   }
@@ -13,8 +13,7 @@ function LocationBadge({ location, source, outsideRoute = false }) {
   if (!location) return null;
 
   const Icon = source === 'geo' ? Navigation2 : MapPin;
-  const label =
-    source === 'geo' ? `Near ${location.title}` : `Demo Journey \u00b7 ${location.title}`;
+  const label = source === 'geo' ? `${t ? t('nearYou') : 'Near'} ${location.title}` : `${t ? t('demoJourney') : 'Demo Journey'} \u00b7 ${location.title}`;
 
   return (
     <div className="location-badge">

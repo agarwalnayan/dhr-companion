@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Wifi, WifiOff } from 'lucide-react';
 
-function OfflineIndicator() {
+function OfflineIndicator({ t }) {
   const [isOnline, setIsOnline] = useState(navigator.onLine);
 
   useEffect(() => {
@@ -23,7 +23,7 @@ function OfflineIndicator() {
       role="status"
     >
       {isOnline ? <Wifi size={14} aria-hidden="true" /> : <WifiOff size={14} aria-hidden="true" />}
-      <span>{isOnline ? 'ONLINE' : 'OFFLINE'}</span>
+      <span>{isOnline ? t('online') : t('offline')}</span>
     </div>
   );
 }

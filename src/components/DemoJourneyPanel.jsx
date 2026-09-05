@@ -27,7 +27,7 @@ function DemoJourneyPanel({
               <MapPin size={18} aria-hidden="true" />
             )}
             <span>
-              {locationSource === 'geo' ? 'Near ' : `${t('demoJourney')} \u00b7 `}
+             {locationSource === 'geo' ? `${t('nearYou')} ` : `${t('demoJourney')} \u00b7 `}
               {currentLocation.title}
             </span>
           </div>
@@ -40,13 +40,14 @@ function DemoJourneyPanel({
             {suggestedQuestion}
           </button>
         </div>
-      ) : (
+      ) : geoState === 'outside-route' ? null : (
         <p className="location-empty">{t('noLocationSet')}</p>
       )}
 
       {geoState === 'loading' && <p className="location-status">{t('locationLoading')}</p>}
       {geoState === 'denied' && <p className="location-status">{t('locationDenied')}</p>}
       {geoState === 'unavailable' && <p className="location-status">{t('locationUnavailable')}</p>}
+      {geoState === 'outside-route' && <p className="location-status">{t('notOnRoute')}</p>}
 
       <div className="demo-chip-row">
         <span className="demo-chip-label">{t('demoJourney')}</span>

@@ -17,6 +17,7 @@ const STOPWORDS = new Set([
   'does', 'do', 'did', 'happened', 'tell', 'me', 'about', 'was', 'were',
   'are', 'this', 'that', 'it', 'here', 'and', 'for', 'with', 'special',
 ]);
+const MIN_RETRIEVAL_SCORE = 8;
 
 function normalizeQuery(query) {
   return query
@@ -119,6 +120,8 @@ export function getAnswer(query, locationContext = null) {
     };
   }
 
+  const queryNormalized = normalizeQuery(trimmed);
+  const queryTokens = tokenize(trimmed);
   const results = searchKnowledge(trimmed, {
     limit: 3,
     locationId: locationContext?.id ?? null,
@@ -136,6 +139,18 @@ export function getAnswer(query, locationContext = null) {
   }
 
   const [best, ...related] = results;
+  const bestScore = scoreEntry(best, queryNormalized, queryTokens, locationContext?.id ?? null);
+
+  if (bestScore < MIN_RETRIEVAL_SCORE) {
+    return {
+      found: false,
+      topic: null,
+      answer:
+        'I don\u2019t have that in my on-device knowledge yet. Try asking about a station, the steam locomotives, the loops and reverses, or the railway\u2019s history.',
+      facts: [],
+      relatedTopics: [],
+    };
+  }
 
   return {
     found: true,

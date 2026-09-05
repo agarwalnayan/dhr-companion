@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ChevronDown, ChevronUp, MapPin, MessageCircleQuestion, Navigation2 } from 'lucide-react';
 import { journeyRoute } from '../data/dhrKnowledge';
 
-function Journey({ onAskAbout, currentLocationId, locationSource }) {
+function Journey({ onAskAbout, currentLocationId, locationSource, t }) {
   const [expandedId, setExpandedId] = useState(currentLocationId);
 
   const toggleStop = (id) => {
@@ -12,8 +12,8 @@ function Journey({ onAskAbout, currentLocationId, locationSource }) {
   return (
     <div className="page journey-page">
       <div className="page-heading">
-        <h1>Journey Explorer</h1>
-        <p>Siliguri to Darjeeling, stop by stop.</p>
+        <h1>{t('journeyExplorer')}</h1>
+        <p>{t('journeyIntro')}</p>
       </div>
 
       <ol className="timeline">
@@ -52,7 +52,7 @@ function Journey({ onAskAbout, currentLocationId, locationSource }) {
                       {stop.title}
                       {isCurrent && (
                         <span className="timeline-current-tag">
-                          {locationSource === 'geo' ? 'Near you' : 'Demo'}
+                          {locationSource === 'geo' ? t('nearYou') : t('demoShort')}
                         </span>
                       )}
                     </span>
@@ -78,7 +78,7 @@ function Journey({ onAskAbout, currentLocationId, locationSource }) {
                       onClick={() => onAskAbout(suggestedQuestion)}
                     >
                       <MessageCircleQuestion size={18} aria-hidden="true" />
-                      Ask about this
+                      {t('askAboutThis')}
                     </button>
                   </div>
                 )}

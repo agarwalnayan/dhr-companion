@@ -11,7 +11,15 @@ const EXAMPLE_QUESTIONS = [
   'Why is DHR UNESCO heritage?',
 ];
 
-function AskDHR({ prefillQuestion, onPrefillConsumed, currentLocation, locationSource, t }) {
+function AskDHR({
+  prefillQuestion,
+  onPrefillConsumed,
+  currentLocation,
+  locationSource,
+  outsideRoute = false,
+  onAiStatusChange,
+  t,
+}) {
   const [query, setQuery] = useState('');
   const [conversation, setConversation] = useState([]);
   const [isThinking, setIsThinking] = useState(false);
@@ -31,7 +39,9 @@ function AskDHR({ prefillQuestion, onPrefillConsumed, currentLocation, locationS
 
     setQuery('');
     setIsThinking(true);
+    onAiStatusChange?.('preparing');
     const result = await askDHR(question, currentLocation);
+    onAiStatusChange?.(result?.mode || 'local');
     setConversation((prev) => [...prev, { question, result }]);
     setIsThinking(false);
   };
@@ -45,10 +55,14 @@ function AskDHR({ prefillQuestion, onPrefillConsumed, currentLocation, locationS
     <div className="page ask-page">
       <div className="page-heading">
         <h1>{t('askDHR')}</h1>
-        <p>Grounded in local DHR knowledge stored on this device.</p>
+        <p>{t('askPagePrompt')}</p>
       </div>
 
-      {currentLocation && <LocationBadge location={currentLocation} source={locationSource} />}
+      {outsideRoute ? (
+        <LocationBadge outsideRoute source="geo" t={t} />
+      ) : (
+        currentLocation && <LocationBadge location={currentLocation} source={locationSource} t={t} />
+      )}
 
       <form className="ask-form" onSubmit={handleSubmit}>
         <input
@@ -96,7 +110,7 @@ function AskDHR({ prefillQuestion, onPrefillConsumed, currentLocation, locationS
         {conversation.length === 0 && !isThinking && (
           <div className="empty-state">
             <MessageCircleQuestion size={28} aria-hidden="true" />
-            <p>Ask a question, or tap an example above to get started.</p>
+            <p>{t('emptyAskPrompt')}</p>
           </div>
         )}
 

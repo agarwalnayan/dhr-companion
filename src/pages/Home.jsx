@@ -19,6 +19,7 @@ function Home({
   onSelectDemo,
   onUseLocation,
   aiAvailable,
+  aiLabel,
   t,
 }) {
   return (
@@ -39,11 +40,11 @@ function Home({
           </span>
           <span className="hero-badge">
             <Sparkles size={14} aria-hidden="true" />
-            {aiAvailable ? t('onDeviceAI') : t('localMode')}
+            {aiLabel}
           </span>
         </div>
 
-        <p className="hero-tagline">&ldquo;Discover the railway beyond the signal.&rdquo;</p>
+        <p className="hero-tagline">{t('discoverRailwayBeyondSignal')}</p>
       </section>
 
       <section className="journey-stat-card" aria-label="Journey overview">
@@ -55,15 +56,15 @@ function Home({
         <div className="journey-stat-grid">
           <div className="journey-stat">
             <span className="journey-stat-value">88 km</span>
-            <span className="journey-stat-label">Distance</span>
+            <span className="journey-stat-label">{t('distanceLabel')}</span>
           </div>
           <div className="journey-stat">
             <span className="journey-stat-value">2 ft</span>
-            <span className="journey-stat-label">Gauge</span>
+            <span className="journey-stat-label">{t('gaugeLabel')}</span>
           </div>
           <div className="journey-stat">
             <span className="journey-stat-value">1881</span>
-            <span className="journey-stat-label">Since</span>
+            <span className="journey-stat-label">{t('sinceLabel')}</span>
           </div>
         </div>
       </section>
@@ -107,7 +108,7 @@ function Home({
 
       <section className="offline-banner">
         <WifiOff size={16} aria-hidden="true" />
-        <p>Works offline after the first load &mdash; no signal needed in the hills.</p>
+        <p>{t('offlineWorksBanner')}</p>
       </section>
     </div>
   );
