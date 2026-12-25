@@ -1,16 +1,57 @@
-# React + Vite
+# DHR Companion
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An offline-first heritage companion for tourists riding the Darjeeling Himalayan Railway (DHR). Built with React + Vite, a PWA shell, and an honest on-device/local AI layer.
 
-Currently, two official plugins are available:
+**Live:** [https://dhr-companion.vercel.app](https://dhr-companion.vercel.app) *(deployment check — see note below)*
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What it does
 
-## React Compiler
+A pocket guide through the Himalayas that works without a network connection:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Quick Discoveries** — learn about Batasia Loop, Ghum, Z-Reverses, the B-Class steam locomotive and UNESCO 1999
+- **Demo Journey** — follow a guided journey along the railway line
+- **Ask DHR** — ask about stations, loops and railway history; answers come from on-device AI (Chrome Prompt API when available) with a local knowledge fallback, never invented facts
+- **Use My Location** — geolocation finds the nearest stop on the line, or shows "outside route" when you're not near it
+- **Language switcher** — English, Hindi, Nepali and Bengali UI translations (AI answers stay in English/local-knowledge language)
+- **Offline ready** — PWA with service worker, works offline after first visit
+- **Demo journey panel** — explore stops even when location services are unavailable
 
-## Expanding the ESLint configuration
+## Tech stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+**Frontend:** React, Vite, Tailwind CSS, Lucide React
+
+**PWA:** vite-plugin-pwa with service worker, workbox precaching, web app manifest
+
+**AI:** Chrome on-device Prompt API (`window.LanguageModel`) with a grounded local retrieval fallback — the UI always tells you which mode produced the answer
+
+**Languages:** en / hi / ne / bn (UI translations only)
+
+## Project structure
+
+```text
+src/
+  components/  Navigation, OfflineIndicator, LanguageSwitcher, DemoJourneyPanel, LocationBadge
+  pages/       Home, Journey, AskDHR
+  data/        dhrKnowledge.js (railway facts), translations.js (en/hi/ne/bn)
+  services/    aiService.js (on-device AI + local fallback), geolocation.js, retrieval.js
+  assets/      hero.png, react.svg, vite.svg
+  public/      icons/icon.svg (PWA manifest icon), favicon.svg
+vite.config.js # React + VitePWA plugin config
+```
+
+## Run locally
+
+```bash
+npm install
+npm run dev      # Vite dev server
+npm run build    # static production build -> dist/
+npm run preview  # preview the production build
+```
+
+PWA is enabled in dev (`devOptions.enabled: true`), so you can test offline behavior locally.
+
+## Deployment notes
+
+- **Vercel:** import the repo, framework preset is Vite, output directory is `dist/`, SPA rewrites are handled by `vercel.json`
+- **GitHub Pages / Cloudflare Pages:** point at the `dist/` folder after `npm run build`
+- **Homepage URL:** if the `https://dhr-companion.vercel.app` deployment is removed or moved, clear the repo's homepage field in GitHub settings so the link isn't broken
